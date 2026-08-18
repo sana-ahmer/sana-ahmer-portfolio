@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Intersection Observer for fade-in/slide-up animations on scroll
-    const sections = document.querySelectorAll('section:not(#hero)'); // Exclude hero as it has its own animation
+    const sections = document.querySelectorAll('section:not(#hero)'); 
     const options = {
         root: null, // relative to the viewport
         rootMargin: '0px',
@@ -29,9 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     skillBars.forEach(bar => {
                         const className = Array.from(bar.classList).find(cls => ['html', 'css', 'js', 'react', 'uiux', 'other'].includes(cls));
                         if (className) {
-                            // Get the target width from the CSS property if needed, or define here
-                            const targetWidth = bar.style.width; // Or hardcode if preferred
-                            bar.style.width = targetWidth; // Re-apply to trigger transition if initially 0
+                            const targetWidth = bar.style.width; 
+                            bar.style.width = targetWidth; 
                         }
                     });
                 }
@@ -45,7 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(section);
     });
 
-    // Optional: Add a "back to top" button
     const backToTopButton = document.createElement('button');
     backToTopButton.textContent = '↑';
     backToTopButton.classList.add('back-to-top');
